@@ -67,4 +67,15 @@ export class ConferenceService {
     );
     return true;
   }
+
+  /** Ajout : l'id est généré, aucun participant au départ */
+  addConference(data: Omit<Conference, 'id' | 'nbParticipants'>): void {
+    const nextId = Math.max(0, ...this._conferences().map((c) => c.id)) + 1;
+    this._conferences.update((list) => [...list, { ...data, id: nextId, nbParticipants: 0 }]);
+  }
+
+  /** Modification : on garde l'id et le nombre de participants */
+  updateConference(id: number, data: Omit<Conference, 'id' | 'nbParticipants'>): void {
+    this._conferences.update((list) => list.map((c) => (c.id === id ? { ...c, ...data } : c)));
+  }
 }

@@ -29,7 +29,9 @@
     <button type="button" [disabled]="remaining() === 0" (click)="onRegister()">
       {{ remaining() === 0 ? 'Complet' : 'S’inscrire à cette conférence' }}
     </button>
+
+    <a [routerLink]="['/edit-conference', c.id]" class="edit">✏️ Modifier</a>
   } @else {
-    <p class="message">👆 Sélectionnez une conférence pour afficher ses détails.</p>
+    <p class="message">Aucune conférence sélectionnée.</p>
   }
 </aside>

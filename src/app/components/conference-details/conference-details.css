@@ -66,3 +66,18 @@ button:hover:not(:disabled) { filter: brightness(1.15); }
 button:disabled { background: #9ca3af; cursor: not-allowed; }
 
 .message { margin: 0; text-align: center; color: #64748b; font-style: italic; }
+.edit {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 14px 24px;
+  color: #7c3aed;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid #7c3aed;
+  border-radius: 12px;
+  transition: background 0.2s, color 0.2s;
+}
+.edit:hover {
+  background: #7c3aed;
+  color: white;
+}

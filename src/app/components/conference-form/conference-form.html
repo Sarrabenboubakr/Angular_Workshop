@@ -1,0 +1,63 @@
+<section class="form-card">
+  <h2>{{ isEdit() ? '✏️ Modifier la conférence' : '➕ Ajouter une conférence' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="title">Titre</label>
+      <input id="title" type="text" formControlName="title" />
+      @if (title.touched && title.invalid) {
+        <small class="error">
+          @if (title.errors?.['required']) { Le titre est obligatoire. }
+          @else if (title.errors?.['minlength']) { Minimum 3 caractères. }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" rows="3" formControlName="description"></textarea>
+      @if (description.touched && description.invalid) {
+        <small class="error">
+          @if (description.errors?.['required']) { La description est obligatoire. }
+          @else if (description.errors?.['minlength']) { Minimum 10 caractères. }
+        </small>
+      }
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="date">Date</label>
+        <input id="date" type="date" formControlName="date" />
+        @if (date.touched && date.invalid) {
+          <small class="error">
+            @if (date.errors?.['required']) { La date est obligatoire. }
+            @else if (date.errors?.['pastDate']) { La date doit être à venir. }
+          </small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="place">Lieu</label>
+        <input id="place" type="text" formControlName="place" />
+        @if (place.touched && place.invalid) {
+          <small class="error">Le lieu est obligatoire.</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="max">Places max</label>
+        <input id="max" type="number" formControlName="maxParticipants" />
+        @if (maxParticipants.touched && maxParticipants.invalid) {
+          <small class="error">Entrez un nombre supérieur ou égal à 1.</small>
+        }
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="submit" [disabled]="form.invalid">
+        {{ isEdit() ? 'Enregistrer les modifications' : 'Ajouter la conférence' }}
+      </button>
+      <a routerLink="/conferences" class="cancel">Annuler</a>
+    </div>
+  </form>
+</section>

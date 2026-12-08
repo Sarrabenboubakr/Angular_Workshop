@@ -17,6 +17,7 @@ export class Navbar {
     { name: 'Conférences', path: 'conferences' },
     { name: 'Amis', path: 'friends' },
     { name: 'Notifications', path: 'notifications' },
+    { name: 'Ajouter une conférence', path: 'add-conference' },
     { name: 'Profil', path: 'profile' },
   ]);
 

@@ -6,6 +6,7 @@ import { FriendsList } from './components/friends-list/friends-list';
 import { Notifications } from './components/notifications/notifications';
 import { UserProfile } from './components/user-profile/user-profile';
 import { ErrorPage } from './components/error-page/error-page';
+import { ConferenceForm } from './components/conference-form/conference-form';
 
 export const routes: Routes = [
   // Redirection par défaut au démarrage
@@ -25,7 +26,8 @@ export const routes: Routes = [
   { path: 'friends', component: FriendsList },
   { path: 'notifications',loadComponent: () => import('./components/notifications/notifications').then(m => m.Notifications) },
   { path: 'profile', component: UserProfile },
-
   // Faux path : toujours en dernier
+  { path: 'add-conference', component: ConferenceForm },
+  { path: 'edit-conference/:id', component: ConferenceForm },
   { path: '**', component: ErrorPage },
 ];

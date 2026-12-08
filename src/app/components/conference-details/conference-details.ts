@@ -1,10 +1,12 @@
 import { Component, input, output, computed } from '@angular/core';
 import { DatePipe, UpperCasePipe } from '@angular/common';
 import { Conference } from '../../models/conference';
+import { RouterLink } from '@angular/router';
+
 
 @Component({
   selector: 'app-conference-details',
-  imports: [DatePipe, UpperCasePipe],
+  imports: [DatePipe, UpperCasePipe, RouterLink],
   templateUrl: './conference-details.html',
   styleUrl: './conference-details.css',
 })
