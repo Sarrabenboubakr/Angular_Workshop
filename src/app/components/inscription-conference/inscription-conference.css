@@ -1,0 +1,25 @@
+.inscription {
+  margin-top: 28px;
+  padding: 26px;
+  background: #eff6ff;
+  border: 2px solid #2f6fb4;
+  border-radius: 18px;
+}
+h3 { margin: 0 0 12px; color: #173b67; }
+.title { font-weight: 700; color: #173b67; }
+p { margin: 8px 0; color: #475569; }
+.error { color: #b91c1c; font-weight: 600; }
+
+.actions { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+button {
+  padding: 12px 22px;
+  background: #2f6fb4;
+  color: white;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+button:disabled { background: #9ca3af; cursor: not-allowed; }
+.cancel { color: #64748b; text-decoration: none; }
+.cancel:hover { text-decoration: underline; }

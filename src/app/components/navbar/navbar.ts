@@ -1,18 +1,28 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { ConferenceService } from '../../services/conference-service';
+import { BookingService } from '../../services/booking-service';
 
 @Component({
   selector: 'app-navbar',
-  imports: [],
+  imports: [RouterLink, RouterLinkActive],
   templateUrl: './navbar.html',
   styleUrl: './navbar.css',
 })
 export class Navbar {
-  links =signal([
-    { name: 'Accueil', url: '/' },
-    { name: 'Profil', url: '/profil' },
-    { name: 'Conférences', url: '/conferences' },
-    { name: 'Amis', url: '/amis' },
-    { name: 'Notifications', url: '/notifications' },
-    { name: 'Admin', url: '/admin' }
-  ])  ;
+  private readonly conferenceService = inject(ConferenceService);
+  private readonly bookingService = inject(BookingService);
+
+  links = signal([
+    { name: 'Conférences', path: 'conferences' },
+    { name: 'Amis', path: 'friends' },
+    { name: 'Notifications', path: 'notifications' },
+    { name: 'Profil', path: 'profile' },
+  ]);
+
+  /** Nombre de conférences à venir (signal du ConferenceService) */
+  upcoming = this.conferenceService.upcoming;
+
+  /** Nombre de réservations (signal du BookingService) */
+  reservations = this.bookingService.count;
 }

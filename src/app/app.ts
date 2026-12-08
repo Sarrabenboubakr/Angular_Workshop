@@ -1,21 +1,19 @@
 import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
 import { Header } from './components/header/header';
 import { Navbar } from './components/navbar/navbar';
-import { FriendsList } from './components/friends-list/friends-list';
-import { Notifications } from './components/notifications/notifications';
-import { UserProfile } from './components/user-profile/user-profile';
-import { Footer } from './components/footer/footer'; 
-import { ConferenceList } from './components/conference-list/conference-list';
+import { Footer } from './components/footer/footer';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Navbar, FriendsList, Notifications, UserProfile, Footer,ConferenceList],
+  imports: [Header, Navbar, Footer, RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrl: './app.css',
 })
 export class App {
-scrollToTop() {
-throw new Error('Method not implemented.');
-}
   protected readonly title = signal('mon-projet');
+
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }

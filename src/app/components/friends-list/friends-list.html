@@ -1,15 +1,22 @@
 <section class="card" id="amis">
-<div class="icon">#</div>
-<div>
-<h2>Liste des amis</h2>
-@for (item of friends(); track item) {
-    <input type="text"[(ngModel)]="item.name"/>
-}
-<ul>
-    @for (item of friends(); track item) {
-        <li>{{ item.name }}</li>
-    }
+  <div class="icon">👥</div>
+  <div class="content">
+    <h2>Liste des amis</h2>
+    <p class="subtitle">Modifiez un nom pour mettre la liste à jour.</p>
 
-</ul>
-</div>
-</section>  
+    <div class="inputs">
+      @for (item of friends(); track item) {
+        <input type="text" [(ngModel)]="item.name" />
+      }
+    </div>
+
+    <ul>
+      @for (item of friends(); track item) {
+        <li>
+          <span class="avatar">{{ item.name.charAt(0) }}</span>
+          {{ item.name }}
+        </li>
+      }
+    </ul>
+  </div>
+</section>

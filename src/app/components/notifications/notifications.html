@@ -1,15 +1,18 @@
 <section class="card" id="notifications">
-<div class="icon">🔔</div>
-<div>
-<h2>{{ titre() }}</h2>
-<p>Vous avez {{notifications().length}} nouvelles notifications</p>
-<button (click)="ShowNotifications()">{{bntTxt}}</button>
+  <div class="icon">🔔</div>
+  <div class="content">
+    <h2>{{ titre() }}</h2>
+    <p class="count">
+      Vous avez <span class="badge">{{ notifications().length }}</span> nouvelles notifications
+    </p>
+    <button (click)="ShowNotifications()">{{ bntTxt }}</button>
 
-@if(show()){
-@for(item of notifications();
-track item){
-<p class="notification">{{item.message}}</p>
-}
-}
-</div>
+    @if (show()) {
+      <div class="list">
+        @for (item of notifications(); track item) {
+          <p class="notification">{{ item.message }}</p>
+        }
+      </div>
+    }
+  </div>
 </section>

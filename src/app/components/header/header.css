@@ -1,20 +1,38 @@
 .header {
-background: linear-gradient(135deg, #173b67, #2f6fb4);
-color: white;
-text-align: center;
-padding: 34px 20px;
-box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  background: linear-gradient(135deg, #0f2a4a 0%, #173b67 45%, #2f6fb4 100%);
+  color: white;
+  text-align: center;
+  padding: 48px 20px 56px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before,
+.header::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+}
+.header::before { width: 280px; height: 280px; top: -120px; left: -80px; }
+.header::after { width: 220px; height: 220px; bottom: -100px; right: -60px; }
+
+.header div { position: relative; z-index: 1; }
+
+.mini-title {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.85;
 }
 .header h1 {
-margin: 4px 0 8px;
-font-size: 34px;
+  margin: 10px 0 12px;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
 }
-.header p {
-margin: 0;
-}
-.mini-title {
-font-size: 12px;
-letter-spacing: 2px;
-opacity: 0.85;
-
+.tagline {
+  margin: 0;
+  font-size: 16px;
+  opacity: 0.9;
 }

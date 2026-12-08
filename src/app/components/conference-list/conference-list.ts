@@ -1,68 +1,38 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { DatePipe, NgClass, UpperCasePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Conference } from '../../models/conference';
+import { ConferenceDetails } from '../conference-details/conference-details';
+import { ConferenceService } from '../../services/conference-service';
+import { BookingService } from '../../services/booking-service';
+import { RouterLink, RouterOutlet } from '@angular/router';
+
+
 @Component({
   selector: 'app-conference-list',
-  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe],
+  imports: [FormsModule, NgClass, UpperCasePipe, DatePipe, ConferenceDetails, RouterLink, RouterOutlet],
   templateUrl: './conference-list.html',
   styleUrl: './conference-list.css',
 })
 export class ConferenceList {
-  conferences = signal<Conference[]>([
-    {
-      id: 1,
-      title: 'Angular 21 Conference',
-      description: 'Les nouveautés d’Angular 21 : signals, contrôle de flux natif et SSR.',
-      date: new Date(2027, 10, 15),
-      place: 'Tunis',
-      maxParticipants: 100,
-      nbParticipants: 75,
-    },
-    {
-      id: 2,
-      title: 'Signals Workshop',
-      description: 'Atelier pratique sur la réactivité avec les signals.',
-      date: new Date(2027, 10, 30),
-      place: 'Ariana',
-      maxParticipants: 50,
-      nbParticipants: 44,
-    },
-    {
-      id: 3,
-      title: 'Web Conference',
-      description: 'Panorama des tendances du développement web.',
-      date: new Date(2027, 10, 20),
-      place: 'Sousse',
-      maxParticipants: 80,
-      nbParticipants: 80,
-    },
-    {
-      id: 4,
-      title: 'Ancienne conférence',
-      description: 'Conférence déjà passée : ne doit pas être affichée.',
-      date: new Date(2025, 0, 10),
-      place: 'Sfax',
-      maxParticipants: 40,
-      nbParticipants: 12,
-    },
-  ]);
+  private readonly conferenceService = inject(ConferenceService);
+  readonly bookingService = inject(BookingService);
 
+  /** État propre à l'affichage */
   searchTerm = signal('');
   selectedId = signal<number | null>(null);
 
-  /** Conférences à venir uniquement */
-  upcoming = computed(() => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    return this.conferences().filter((c) => c.date >= today);
-  });
+  /** Données venant du service */
+  upcoming = this.conferenceService.upcoming;
 
-  /** Conférences à venir filtrées par le titre saisi */
   filtered = computed(() => {
     const term = this.searchTerm().trim().toLowerCase();
     return this.upcoming().filter((c) => c.title.toLowerCase().includes(term));
   });
+
+  selected = computed(
+    () => this.conferenceService.conferences().find((c) => c.id === this.selectedId()) ?? null,
+  );
 
   remaining(c: Conference): number {
     return c.maxParticipants - c.nbParticipants;
@@ -77,16 +47,10 @@ export class ConferenceList {
   }
 
   register(id: number): void {
-    this.conferences.update((list) =>
-      list.map((c) =>
-        c.id === id && c.nbParticipants < c.maxParticipants
-          ? { ...c, nbParticipants: c.nbParticipants + 1 }
-          : c,
-      ),
-    );
+    this.bookingService.book(id);
   }
 
-  toggleDetails(id: number): void {
-    this.selectedId.update((current) => (current === id ? null : id));
+  select(id: number): void {
+    this.selectedId.set(id);
   }
 }

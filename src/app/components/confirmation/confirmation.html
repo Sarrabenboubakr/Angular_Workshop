@@ -1,0 +1,8 @@
+<section class="confirm">
+  <div class="check">✔</div>
+  <h2>Inscription confirmée !</h2>
+  @if (conference(); as c) {
+    <p>Vous êtes inscrit à <strong>{{ c.title }}</strong> ({{ c.place }}).</p>
+  }
+  <a routerLink="/conferences">← Retour aux conférences</a>
+</section>

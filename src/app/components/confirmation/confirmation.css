@@ -1,0 +1,18 @@
+:host { display: block; max-width: 1000px; margin: 40px auto; padding: 0 16px; }
+.confirm {
+  text-align: center;
+  padding: 48px 24px;
+  background: white;
+  border-left: 6px solid #15803d;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+}
+.check {
+  width: 72px; height: 72px; margin: 0 auto 16px;
+  display: grid; place-items: center;
+  font-size: 36px; color: white;
+  background: #15803d; border-radius: 50%;
+}
+h2 { margin: 0 0 8px; color: #173b67; }
+p { color: #475569; }
+a { color: #2f6fb4; font-weight: 600; text-decoration: none; }

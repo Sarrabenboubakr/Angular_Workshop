@@ -1,5 +1,12 @@
 <nav class="navbar">
-@for (elt of links(); track elt.name) {
-  <a>{{elt.name}}</a>
-}
+  @for (elt of links(); track elt.path) {
+    <a [routerLink]="'/' + elt.path" routerLinkActive="active">
+      {{ elt.name }}
+      @if (elt.path === 'conferences') {
+        <span class="count">{{ upcoming().length }}</span>
+      }
+    </a>
+  }
+
+  <span class="booking-badge">🎟️ Mes réservations : {{ reservations() }}</span>
 </nav>
